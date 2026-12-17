@@ -1,8 +1,8 @@
 360 Applications
 
-Open index.html in a modern browser. The footer email form needs PHP.
+Open index.html in a modern browser. The contact form needs PHP.
 Upload the extracted files together to public_html to host the site.
-The data folder must be writable. Emails are stored in data/subscribers.json.
+The data folder must be writable. Contact messages are stored in data/inquiries.json.
 
 index.html - text, sections, email links and search metadata
 style.css - layout, colours and responsive styles

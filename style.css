@@ -796,48 +796,113 @@ footer {
   padding:8px 0 36px
 }
 
-.subscribe {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:12px;
-  margin:0 0 22px
+.contact-form {
+  display:grid;
+  grid-template-columns:minmax(200px,320px) minmax(0,1fr);
+  gap:28px 48px;
+  align-items:start;
+  margin:8px 0 28px;
+  padding-top:28px;
+  border-top:1px solid #d9e4f2
 }
 
-.subscribe .label {
-  margin-right:4px
+.contact-form h2 {
+  margin:10px 0 0;
+  font-size:clamp(32px,4vw,52px)
 }
 
-.subscribe input[type="email"] {
-  flex:1 1 220px;
-  min-width:0;
-  padding:15px 18px;
+.fields {
+  display:grid;
+  gap:14px
+}
+
+.fields > label {
+  display:grid;
+  gap:6px;
+  color:#01277e;
+  font-size:14px;
+  font-weight:700
+}
+
+.fields input:not([type="checkbox"]),
+.fields textarea {
+  width:100%;
+  padding:14px 16px;
   border:1px solid #9bb5db;
-  border-radius:40px;
+  border-radius:16px;
   background:#fff;
   color:#01277e;
-  font:15px Arial,sans-serif
+  font:15px Arial,sans-serif;
+  font-weight:400
 }
 
-.subscribe input[type="email"]:focus {
+.fields textarea {
+  resize:vertical;
+  min-height:110px
+}
+
+.fields input:not([type="checkbox"]):focus,
+.fields textarea:focus {
   outline:2px solid #016be2;
   border-color:#016be2
 }
 
-.subscribe .form-status {
-  flex:1 0 100%;
+.interest {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0;
+  padding:0;
+  border:0
+}
+
+.interest legend {
+  width:100%;
+  margin-bottom:4px;
+  padding:0
+}
+
+.interest label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border:1px solid #9bb5db;
+  border-radius:40px;
+  color:#01277e;
+  font-size:14px;
+  font-weight:600
+}
+
+.interest input {
+  width:auto;
+  accent-color:#016be2
+}
+
+.contact-form .form-status {
   min-height:1.2em;
   margin:0;
   font-size:14px;
   color:#015ec9
 }
 
-.subscribe .hp {
+.contact-form .hp {
   position:absolute;
   left:-9999px;
   width:1px;
   height:1px;
   overflow:hidden
+}
+
+.contact-form button {
+  justify-self:start
+}
+
+@media(max-width:760px) {
+  .contact-form {
+    grid-template-columns:1fr;
+    gap:18px
+  }
 }
 
 .footer-note {

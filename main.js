@@ -1,24 +1,28 @@
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'))
 nav.onclick=()=>{nav.classList.remove('show');menu.setAttribute('aria-expanded',false)}
-const emailForm=document.querySelector('#email-form')
-if(emailForm){
- const status=emailForm.querySelector('.form-status')
+const contactForm=document.querySelector('#contact-form')
+if(contactForm){
+ const status=contactForm.querySelector('.form-status')
  const saved=new URLSearchParams(location.search).get('saved')
  if(saved==='1')status.textContent="Thanks. We'll be in touch."
- if(saved==='0')status.textContent='Could not save your email. Try again.'
- emailForm.onsubmit=async event=>{
+ if(saved==='0')status.textContent='Could not send your message. Try again.'
+ contactForm.onsubmit=async event=>{
   event.preventDefault()
-  const button=emailForm.querySelector('button')
+  const button=contactForm.querySelector('button')
+  if(!contactForm.querySelector('input[name="interest[]"]:checked')){
+   status.textContent='Choose what you are interested in.'
+   return
+  }
   button.disabled=true
   status.textContent='Sending…'
   try{
-   const response=await fetch(emailForm.action,{method:'POST',body:new FormData(emailForm),headers:{Accept:'application/json','X-Requested-With':'fetch'}})
+   const response=await fetch(contactForm.action,{method:'POST',body:new FormData(contactForm),headers:{Accept:'application/json','X-Requested-With':'fetch'}})
    const data=await response.json()
-   status.textContent=data.message||(response.ok?"Thanks. We'll be in touch.":'Could not save your email. Try again.')
-   if(response.ok)emailForm.reset()
+   status.textContent=data.message||(response.ok?"Thanks. We'll be in touch.":'Could not send your message. Try again.')
+   if(response.ok)contactForm.reset()
   }catch{
-   status.textContent='Could not save your email. Try again.'
+   status.textContent='Could not send your message. Try again.'
   }
   button.disabled=false
  }

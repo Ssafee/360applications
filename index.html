@@ -241,12 +241,25 @@
         <h2>What do you want to build?</h2><a href="mailto:hello@360applications.com?subject=Project%20inquiry">hello@360applications.com</a>
       </section>
       <footer id="footer">
-        <form id="email-form" class="subscribe" action="save-email.php" method="post">
-          <label class="label" for="email">Your email</label>
-          <input id="email" name="email" type="email" required maxlength="254" placeholder="you@company.com" autocomplete="email" inputmode="email">
-          <input class="hp" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Send</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
+        <form id="contact-form" class="contact-form" action="save-contact.php" method="post">
+          <div class="contact-copy"><span class="label">Contact us</span>
+            <h2>Tell us what you’re interested in.</h2>
+          </div>
+          <div class="fields">
+            <label for="name">Name<input id="name" name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
+            <label for="email">Email<input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
+            <fieldset class="interest">
+              <legend class="label">Interest</legend>
+              <label><input type="checkbox" name="interest[]" value="Automation">Automation</label>
+              <label><input type="checkbox" name="interest[]" value="Game development">Game development</label>
+              <label><input type="checkbox" name="interest[]" value="Applications">Applications</label>
+              <label><input type="checkbox" name="interest[]" value="Not sure yet">Not sure yet</label>
+            </fieldset>
+            <label for="message">Message<textarea id="message" name="message" maxlength="1000" rows="4" placeholder="Tell us about the project"></textarea></label>
+            <input class="hp" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Send</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
         </form>
         <div class="footer-note"><span>© 2026 360 Applications</span><a href="#top">Back to top</a></div>
       </footer>
