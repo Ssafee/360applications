@@ -1,6 +1,28 @@
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'))
 nav.onclick=()=>{nav.classList.remove('show');menu.setAttribute('aria-expanded',false)}
+const emailForm=document.querySelector('#email-form')
+if(emailForm){
+ const status=emailForm.querySelector('.form-status')
+ const saved=new URLSearchParams(location.search).get('saved')
+ if(saved==='1')status.textContent="Thanks. We'll be in touch."
+ if(saved==='0')status.textContent='Could not save your email. Try again.'
+ emailForm.onsubmit=async event=>{
+  event.preventDefault()
+  const button=emailForm.querySelector('button')
+  button.disabled=true
+  status.textContent='Sending…'
+  try{
+   const response=await fetch(emailForm.action,{method:'POST',body:new FormData(emailForm),headers:{Accept:'application/json','X-Requested-With':'fetch'}})
+   const data=await response.json()
+   status.textContent=data.message||(response.ok?"Thanks. We'll be in touch.":'Could not save your email. Try again.')
+   if(response.ok)emailForm.reset()
+  }catch{
+   status.textContent='Could not save your email. Try again.'
+  }
+  button.disabled=false
+ }
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 ;(()=>{
  const canvas=document.querySelector('.hero canvas'),ctx=canvas.getContext('2d')

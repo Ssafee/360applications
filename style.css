@@ -791,4 +791,68 @@ h1 em {
 
 }
 
+footer {
+  display:block;
+  padding:8px 0 36px
+}
+
+.subscribe {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin:0 0 22px
+}
+
+.subscribe .label {
+  margin-right:4px
+}
+
+.subscribe input[type="email"] {
+  flex:1 1 220px;
+  min-width:0;
+  padding:15px 18px;
+  border:1px solid #9bb5db;
+  border-radius:40px;
+  background:#fff;
+  color:#01277e;
+  font:15px Arial,sans-serif
+}
+
+.subscribe input[type="email"]:focus {
+  outline:2px solid #016be2;
+  border-color:#016be2
+}
+
+.subscribe .form-status {
+  flex:1 0 100%;
+  min-height:1.2em;
+  margin:0;
+  font-size:14px;
+  color:#015ec9
+}
+
+.subscribe .hp {
+  position:absolute;
+  left:-9999px;
+  width:1px;
+  height:1px;
+  overflow:hidden
+}
+
+.footer-note {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  color:#465b77;
+  font-size:14px
+}
+
+@media(max-width:760px) {
+  .footer-note {
+    font-size:13px
+  }
+}
+
 
