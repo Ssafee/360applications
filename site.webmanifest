@@ -1,7 +1,7 @@
 {
   "name": "360 Applications",
   "short_name": "360",
-  "description": "Custom automation, games, and web, mobile and desktop software.",
+  "description": "A software company for automation, web applications, mobile applications, and games.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

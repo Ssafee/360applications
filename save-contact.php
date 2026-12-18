@@ -21,7 +21,7 @@ if (trim((string) ($_POST['company_url'] ?? '')) !== '') {
 $name = clean_text((string) ($_POST['name'] ?? ''), 80);
 $email = strtolower(trim((string) ($_POST['email'] ?? '')));
 $message = clean_text((string) ($_POST['message'] ?? ''), 1000);
-$allowed = ['Automation', 'Game development', 'Applications', 'Not sure yet'];
+$allowed = ['Automation', 'Web applications', 'Mobile applications', 'Game development', 'Not sure yet'];
 $picked = $_POST['interest'] ?? [];
 if (!is_array($picked)) {
     $picked = [$picked];

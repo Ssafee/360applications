@@ -656,6 +656,18 @@ canvas {
   --tone:1,92,195
 }
 
+#mobile {
+  --tone:8,94,210
+}
+
+.feature.plain {
+  grid-template-columns:1fr
+}
+
+.feature.plain .copy {
+  max-width:820px
+}
+
 
 #contact {
   background:linear-gradient(115deg,#f4f9ff,#e2efff)
