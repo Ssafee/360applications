@@ -1,0 +1,10 @@
+# For hosts where the document root cannot be set to public/ (e.g. public_html).
+# Everything is served from public/, so app/, writable/ and .env stay private.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    # Without rewriting, refuse access rather than expose the project files.
+    Require all denied
+</IfModule>
