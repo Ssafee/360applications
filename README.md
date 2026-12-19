@@ -21,7 +21,7 @@ Company website built with CodeIgniter 4. Needs PHP 8.2+ with intl and mbstring,
 
 ## Deploy
 
-1. Run `composer install --no-dev --optimize-autoloader` and upload the project, including `vendor/`.
+1. Upload the project. `vendor/` is in Git, so Composer is not needed on the server.
 2. Point the document root at `public/`. If the host does not allow that, upload everything to
    `public_html`; the root `.htaccess` serves from `public/`.
 3. Make `writable/` writable by the web server.
